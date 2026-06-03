@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Lora...</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+
+    background:
+    linear-gradient(
+    rgba(248,242,232,.85),
+    rgba(248,242,232,.85)
+    ),
+    url('fotos/WhatsApp Image 2026-06-02 at 3.54.46 PM.jpeg');
+
+    background-size:cover;
+    background-attachment:fixed;
+
+    font-family:'Cormorant Garamond', serif;
+}
+
+section{
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+h1{
+    font-family:'Parisienne', cursive;
+}
+
+.portada{
+      margin:0;
+
+    background:
+    linear-gradient(
+    rgba(248,242,232,.85),
+    rgba(248, 242, 232, 0.301)
+    ),
+    url('fotos/WhatsApp Image 2026-06-02 at 4.01.13 PM.jpeg');
+
+    background-size:cover;
+    background-attachment:fixed;
+
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+ 
+}
+
+.titulo{
+    font-size:6rem;
+    color:#8d72b8;
+    text-shadow:2px 2px 10px rgba(141,114,184,.2);
+    margin-bottom:10px;
+}
+.subtitulo{
+    font-size:1.5rem;
+    color:#555;
+}
+
+.boton{
+    margin-top:30px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:#c8b6e2;
+    color:white;
+    font-size:1.1rem;
+    cursor:pointer;
+}
+
+.pagina{
+    max-width:900px;
+    margin:auto;
+
+    background:
+    linear-gradient(
+    rgba(255,255,255,.85),
+    rgba(255,255,255,.85)
+    );
+
+    padding:50px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.15);
+
+    border:1px solid rgba(216,179,106,.3);
+
+    position:relative;
+}
+
+
+.cartas{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.sobre{
+    position:relative;
+    background:#fffaf2;
+    height:150px;
+    border-radius:10px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    padding:20px;
+
+    cursor:pointer;
+
+    transition:.4s;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.12);
+
+    overflow:hidden;
+
+    border:1px solid #e7d7bc;
+}
+
+/* Tapa del sobre */
+.sobre::before{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:55%;
+
+    background:#f0e2cf;
+
+    clip-path:polygon(
+    0 0,
+    100% 0,
+    50% 100%
+    );
+
+    transition:.4s;
+}
+
+/* Línea inferior del sobre */
+.sobre::after{
+    content:"";
+
+    position:absolute;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+    height:50%;
+
+    background:#f7ebda;
+
+    clip-path:polygon(
+    0 100%,
+    50% 0,
+    100% 100%
+    );
+}
+
+.sobre:hover{
+    transform:
+    translateY(-8px)
+    scale(1.03);
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,.18);
+}
+
+/* La tapa se abre un poco */
+.sobre:hover::before{
+    transform:
+    rotateX(25deg);
+}
+
+.sobre{
+    z-index:1;
+}
+
+.sobre *{
+    position:relative;
+    z-index:2;
+}
+
+.sobre span{
+    position:relative;
+    z-index:2;
+    margin-top:25px;
+}
+
+.fotos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.polaroid{
+    background:white;
+    padding:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    transform:rotate(-2deg);
+}
+
+.polaroid img{
+    width:100%;
+    border-radius:5px;
+}
+
+.flor{
+    background:#f6d6e7;
+    padding:15px;
+    margin:10px;
+    border-radius:50px;
+}
+
+.final{
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.mensaje-final{
+    font-size:2rem;
+    color:#8d72b8;
+}
+
+.oculto{
+    display:none;
+}
+
+#secreto{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:1000;
+}
+
+.contenido-carta{
+    background:#fffdf8;
+
+    width:90%;
+    max-width:700px;
+
+    max-height:80vh;
+    overflow-y:auto;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.cerrar{
+    border:none;
+    background:none;
+    font-size:25px;
+    cursor:pointer;
+    float:right;
+}
+
+.oculto{
+    display:none;
+}
+
+.polaroid{
+    background:white;
+    padding:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    transform:rotate(-2deg);
+    transition:.4s;
+    cursor:pointer;
+}
+
+.polaroid:hover{
+    transform:rotate(0deg) scale(1.03);
+}
+
+.modal-foto{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:2000;
+}
+
+.foto-grande{
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    max-width:90%;
+    max-height:90%;
+    text-align:center;
+}
+
+.foto-grande img{
+    max-width:100%;
+    max-height:70vh;
+    border-radius:10px;
+}
+
+.oculto{
+    display:none;
+}
+
+.petalo{
+    position:fixed;
+    top:-50px;
+    font-size:22px;
+    pointer-events:none;
+    z-index:999;
+    animation:caer linear forwards;
+}
+
+@keyframes caer{
+
+from{
+    transform:translateY(-50px) rotate(0deg);
+}
+
+to{
+    transform:
+    translateY(110vh)
+    translateX(100px)
+    rotate(360deg);
+}
+
+}
+
+
+.jardin{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    margin-top:30px;
+}
+
+.flor{
+    font-size:55px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.flor:hover{
+    transform:
+    scale(1.2)
+    rotate(8deg);
+}
+
+.mariposa{
+    position:fixed;
+    font-size:30px;
+    z-index:998;
+    pointer-events:none;
+}
+
+.sobre span{
+    position:absolute;
+    top:60%;
+    left:50%;
+    transform:translate(-50%,-50%);
+
+    width:80%;
+
+    z-index:10;
+
+    font-weight:400;
+}
+
+.texto-bienvenida{
+
+font: size 1.4rem;
+
+line-height:1.9;
+
+text-align:center;
+
+max-width:700px;
+
+margin:auto;
+
+color:#5d4d6e;
+
+}
+
+.firma-bienvenida{
+
+margin-top:30px;
+
+text-align:center;
+
+font-size:1.5rem;
+
+color:#8d72b8;
+
+font-weight:bold;
+
+}
+
+.titulo-bienvenida{
+
+font-family:'Parisienne', cursive;
+
+font-size:4rem;
+
+text-align:center;
+
+color:#8d72b8;
+
+margin-bottom:20px;
+
+line-height:1.2;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<section class="portada">
+
+<h1 class="titulo" id="tituloSecreto">
+Para Lora...
+</h1>
+
+
+<div style="font-size:2rem;">
+🌷 🌼🌸 🦋 🌸🌼 🌷
+</div>
+
+<p class="subtitulo">
+La distancia no borra lo que guarda el alma.
+</p>
+
+<button class="boton"
+onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">
+🌷 Abrir libro
+</button>
+
+</section>
+
+<div id="secreto" class="oculto">
+<h2>😌💜</h2>
+<p>Hola lesbiana, encontraste el secreto.</p>
+</div>
+
+<section id="inicio">
+
+<div class="pagina">
+
+<h1>
+🌷 Un pequeño jardín de recuerdos 🌷</h1> 
+
+<p class="texto-bienvenida">
+
+Si estás leyendo esto, significa que encontraste un pequeño rincón
+que preparé especialmente para ti.
+
+<br><br>
+
+Este libro está hecho de recuerdos, cartas, momentos y pequeñas cosas
+que me hicieron pensar en nuestra amistad.
+
+<br><br>
+
+Aquí encontrarás historias que vivimos, palabras que quizá nunca dije
+en el momento correcto y recuerdos que no quiero que el tiempo se lleve.
+
+<br><br>
+
+No importa cuántos kilómetros haya entre nosotras.
+
+Porque algunas personas dejan huellas demasiado bonitas como para desaparecer.
+
+<br><br>
+
+Así que tómate tu tiempo.
+
+Abre cada carta, mira cada fotografía y recorre cada página con calma.
+
+Este libro siempre estará aquí para ti. 🌷
+
+</p>
+
+<p class="firma-bienvenida">
+— Keidy 💜
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="pagina">
+
+<h1>💌 Cartas para ti</h1>
+
+<div class="cartas">
+
+<div class="sobre" onclick="abrirCarta(1)">💜
+<br>
+<span>Ábreme cuando llegues a Pensilvania</span>
+</div>
+
+<div class="sobre" onclick="abrirCarta(2)">
+    <span> Ábreme cuando extrañes casa </span></div>
+
+<div class="sobre" onclick="abrirCarta(3)">
+    <span>Ábreme cuando tengas un mal día</span></div>
+
+<div class="sobre" onclick="abrirCarta(4)">
+    <span>Ábreme cuando consigas tu primer trabajo</span></div>
+
+<div class="sobre" onclick="abrirCarta(5)">
+    <span>Ábreme cuando necesites recordar quién eres</span></div>
+
+<div class="sobre" onclick="abrirCarta(6)">
+    <span>Ábreme cuando quieras reírte</span></div>
+
+<div class="sobre" onclick="abrirCarta(7)">
+   <span> Ábreme en tu cumpleaños</span></div>
+
+<div class="sobre" onclick="abrirCarta(8)">
+   <span> Ábreme cuando me extrañes</span></div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="pagina">
+
+<h1>📸 Nuestros recuerdos</h1>
+
+<div class="fotos">
+
+<div class="polaroid"
+onclick="abrirFoto('fotos/foto1.jpg.jpeg','Donde todo comenzó 🌷')">
+
+<img src="fotos/foto1.jpg.jpeg">
+
+<p>Donde todo comenzó 🌷</p>
+
+</div>
+
+<div class="polaroid"
+onclick="abrirFoto('fotos/foto2.jpg.jpeg','Charco Bonito 🌊')">
+
+<img src="fotos/foto2.jpg.jpeg">
+
+<p>Charco Bonito 🌊</p>
+
+</div>
+
+<div class="polaroid"
+onclick="abrirFoto('fotos/foto3.jpg.jpeg','Las conversaciones eternas 🌸')">
+
+<img src="fotos/foto3.jpg.jpeg">
+<p>Las conversaciones eternas 🌸</p>
+</div>
+
+<div class="polaroid"
+onclick="abrirFoto('fotos/foto4.jpg.jpeg','Las ideas que solo nosotras entendíamos 🎭')">
+
+<img src="fotos/foto4.jpg.jpeg">
+<p>Las ideas que solo nosotras entendíamos 🎭</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="pagina">
+
+<h1>🌷 Cosas que nunca olvidaré de ti</h1>
+
+<div class="jardin">
+
+<div class="flor" onclick="mostrarRecuerdo('Tu paciencia.')">🌷</div>
+
+<div class="flor" onclick="mostrarRecuerdo('Tus consejos.')">🌸</div>
+
+<div class="flor" onclick="mostrarRecuerdo('Tu creatividad.')">🌺</div>
+
+<div class="flor" onclick="mostrarRecuerdo('Los maquillajes extraños.')">🌷</div>
+
+<div class="flor" onclick="mostrarRecuerdo('Las conversaciones sobre Jeni.')">🌸</div>
+
+<div class="flor" onclick="mostrarRecuerdo('Las historias de Omegle.')">🌺</div>
+
+</div>
+</section>
+
+<section>
+
+<div class="pagina">
+
+<h1>🌙 Si me extrañas</h1>
+
+<div class="flor">👞 Abraza un zapatooo, un zapato con-suelaaa.</div>
+
+<div class="flor">📣 Ánimo ánimo ánimo...</div>
+
+<div class="flor">🐝 ¿Qué hace una abeja en el gimnasio? ¡Zum-ba!</div>
+
+<div class="flor">🏡 Escucha Home de Edith Whiskers.</div>
+
+</div>
+
+</section>
+
+<section class="final">
+
+<div class="pagina">
+
+<p class="mensaje-final">
+
+Y si algún día olvidas cuánto significas para mí...
+
+<br><br>
+
+Vuelve a este libro.
+
+<br><br>
+
+Aquí está la respuesta. 🌷
+
+</p>
+
+<h2>
+La distancia no borra lo que guarda el alma.
+</h2>
+
+<p>
+— Keidy 💜
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+let contador = 0;
+
+document.getElementById("tituloSecreto")
+.addEventListener("click",()=>{
+
+contador++;
+
+if(contador>=5){
+
+document.getElementById("secreto")
+.classList.remove("oculto");
+
+setTimeout(()=>{
+document.getElementById("secreto")
+.classList.add("oculto");
+},4000);
+
+contador=0;
+
+}
+
+});
+
+const cartas = {
+
+1:{
+titulo:"✈️ Ábreme cuando llegues a Pensilvania",
+texto:`Hola, Lora.
+
+Si estás leyendo esto, significa que ya llegaste.
+
+Probablemente estás cansada, nerviosa, emocionada o sintiendo un poquito de todo al mismo tiempo. Y la verdad, no te culpo. Acabas de dejar atrás muchas cosas conocidas para comenzar una etapa completamente nueva.
+
+Antes que nada, quiero decirte que estoy muy orgullosa de ti.
+
+Sé que no ha sido fácil llegar hasta aquí. Sé que detrás de este viaje hay sueños, esfuerzo, despedidas y también muchos sentimientos encontrados. Pero también sé algo más: eres una persona que sabe adaptarse, aprender y salir adelante incluso cuando las cosas son diferentes a lo que esperaba.
+
+Así que, por favor, cuando tengas un momento para ti, respira.
+
+Mira por la ventana.
+
+Busca un atardecer.
+
+Y si es bonito, tómale una foto y envíamela, porque sabes que no podía dejar pasar la oportunidad de pedirte eso.
+
+Tal vez hoy todo se sienta extraño. Tal vez tu habitación ya no sea la misma, las calles sean diferentes y todavía no sientas que perteneces a ese lugar. Pero dale tiempo. Poco a poco irás construyendo recuerdos allí también.
+
+Y cuando eso pase, quiero que recuerdes que aquí, a muchos kilómetros de distancia, hay alguien que está feliz porque estás cumpliendo una de las aventuras más grandes de tu vida.
+
+Hoy comienza una nueva etapa para ti.
+
+Y aunque me hagas falta, quiero que la vivas al máximo.
+
+Te quiero muchísimo.
+
+Con cariño,
+
+Keidy 💜`
+},
+
+
+2:{
+titulo:"🏡 Ábreme cuando extrañes casa",
+texto:`Si abriste esta carta, es porque estás extrañando casa.
+
+Y la verdad, era de esperarse.
+
+Porque no importa lo bonito que sea el lugar donde estés, hay cosas que simplemente no se pueden reemplazar. Hay olores, personas, rutinas y rincones que forman parte de nosotros.
+
+Extrañar no significa que tomaste una mala decisión.
+
+Significa que amaste mucho lo que dejaste atrás.
+
+Probablemente hoy estés pensando en tu habitación, en los lugares que te gustan, en Charco Bonito, en tu sobrina, en las personas que quieres y hasta en cosas tan simples como sentarte tranquilamente en casa sin preocuparte por nada.
+
+Y sí, incluso en unos buenos macarrones con queso.
+
+Quiero que recuerdes que todo eso sigue existiendo. No desapareció porque te fuiste. Sigue aquí, esperándote.
+
+A veces creemos que para avanzar tenemos que dejar atrás una parte de nuestra vida, pero no es cierto. Tú te llevaste contigo cada recuerdo, cada experiencia y cada persona que te quiere.
+
+La distancia puede cambiar muchas cosas, pero no puede borrar lo que has vivido.
+
+Así que hoy permítete extrañar.
+
+Llora si lo necesitas.
+
+Recuerda si lo necesitas.
+
+Pero no olvides que también estás construyendo algo nuevo.
+
+Y cuando vuelvas a visitar esos lugares que amas, los verás con nuevos ojos y con nuevas historias para contar.
+
+Mientras tanto, aquí seguiremos guardándote un lugar.
+
+Te quiero mucho.
+
+Keidy 💜`
+},
+
+3:{
+titulo:"☁️ Ábreme cuando tengas un mal día",
+texto:`Hola, Lora.
+
+Si estás leyendo esto, sospecho que hoy no ha sido uno de tus mejores días.
+
+Primero que nada: respira.
+
+No tienes que tener todo bajo control ahora mismo.
+
+A veces las cosas salen mal.
+A veces estamos cansadas.
+A veces sentimos que hacemos mucho esfuerzo y recibimos muy poco a cambio.
+
+Y aunque ahora mismo todo parezca más pesado, quiero recordarte algo que probablemente ya sabes, pero que tal vez necesitas escuchar otra vez:
+
+Tú has superado días difíciles antes.
+
+Y también vas a superar este.
+
+Una de las cosas que más admiro de ti es tu capacidad para estar ahí para los demás. Siempre sabes escuchar, aconsejar y acompañar sin juzgar.
+
+Has estado para mí en momentos en los que realmente te necesitaba, y quizás ni siquiera te das cuenta de cuánto significó eso.
+
+Por eso hoy quiero devolverte un poquito de todo lo que me has dado.
+
+No te castigues por tener un mal día.
+
+No te exijas ser fuerte todo el tiempo.
+
+No tienes que resolverlo todo esta noche.
+
+Lee un libro.
+Mira una película.
+Descansa.
+
+Y recuerda que un mal día no define una mala vida.
+
+Mañana volverá a salir el sol.
+
+Y tú seguirás siendo la misma persona increíble que eres hoy.
+
+Te quiero.
+
+Keidy 💜`
+},
+
+4:{
+titulo:"🎉 Ábreme cuando consigas tu primer trabajo",
+texto:`Si estás leyendo esto, tengo una noticia importante:
+
+¡LO LOGRASTE! 🎉
+
+Primero que todo, quiero que te tomes un momento para sentirte orgullosa de ti misma. De verdad. Porque sé que detrás de este logro hay esfuerzo, paciencia, nervios, adaptación y muchas ganas de salir adelante.
+
+No sé exactamente cuál será ese trabajo. Tal vez sea algo que siempre soñaste hacer o tal vez sea algo que apareció inesperadamente en tu camino. Pero hay algo que sí sé con certeza:
+
+Te irá bien.
+
+Porque eres de esas personas que encuentran la manera de adaptarse. Cuando las circunstancias cambian, tú aprendes. Cuando aparece algo nuevo, tú te esfuerzas. Y cuando quieres algo de verdad, trabajas hasta conseguirlo.
+
+Esa es una de las cosas que más admiro de ti.
+
+Habrá días buenos y días difíciles. Personas agradables y otras no tanto. Momentos en los que sentirás que estás aprendiendo muchísimo y otros en los que pensarás que no sabes nada.
+
+Y eso está bien.
+
+Nadie nace sabiendo.
+
+Pero si alguna vez dudas de ti misma, quiero que recuerdes que yo nunca he dudado de que eres capaz.
+
+Celebra este momento.
+
+Cómprate algo rico.
+
+Escucha música.
+
+Mírate al espejo y reconoce todo lo que has logrado para llegar hasta aquí.
+
+Porque esto es solo el comienzo.
+
+Estoy muy orgullosa de ti.
+
+Con cariño,
+
+Keidy 💜 `
+},
+
+5:{
+titulo:"🌷 Ábreme cuando necesites recordar quién eres",
+texto:`Hola, Lora.
+
+Si abriste esta carta, quiero que hagas algo antes de seguir leyendo.
+
+Por un momento, deja de pensar en todo lo que te preocupa.
+Ahora quiero recordarte algunas cosas sobre ti.
+
+Eres una persona creativa.
+Eres inteligente.
+Eres divertida.
+Eres carismática.
+Eres capaz de hacer muchísimas cosas.
+
+Y aunque a veces no lo veas, tienes una forma muy especial de hacer sentir bien a las personas que te rodean.
+
+Yo lo sé porque lo he vivido.
+Has estado para mí cuando te necesitaba.
+Me has escuchado.
+Me has aconsejado.
+Me has acompañado.
+Y muchas veces me has ayudado más de lo que imaginas.
+
+No permitas que un momento difícil te haga olvidar quién eres
+No permitas que una mala experiencia te convenza de que vales menos.
+No permitas que el miedo te haga pequeña.
+
+Porque tú no eres tus errores.
+No eres tus inseguridades.
+No eres tus días malos.
+
+Eres la misma persona valiente, creativa y maravillosa que ha llegado hasta aquí.
+
+Y si algún día olvidas todo eso, vuelve a leer esta carta.
+Las veces que sea necesario.
+Hasta que vuelvas a creerlo.
+
+Te quiero muchísimo.
+
+Keidy 💜
+`
+},
+
+6:{
+titulo:"😂 Ábreme cuando quieras reírte",
+texto:`Hola, Lora.
+
+Si abriste esta carta, significa que necesitas una dosis de risas.
+
+Así que aquí va.
+
+¿Te acuerdas cuando descubrimos que Jean nos había mentido durante muchísimo tiempo?
+
+Todavía me da risa pensar en nuestras caras cuando comenzamos a conectar todas las piezas.
+
+Fue como ver una película con el final más inesperado posible.
+
+Y hablando de momentos memorables…
+
+¿Cómo olvidar nuestras reuniones donde Jeni?
+
+Esas conversaciones eternas donde nos contábamos absolutamente todo.
+
+Y donde, de alguna manera, siempre terminábamos sorprendidas porque yo era la más atrevida del grupo.
+
+Todavía no entiendo cómo eso era posible, pero ahí está la evidencia.
+
+También están los maquillajes exóticos.
+
+Las ideas extrañas.
+Las historias random.
+Las aventuras por Omegle.
+
+Y todas esas veces que empezábamos una conversación normal y terminábamos riéndonos de algo que nadie más hubiera entendido.
+
+La verdad es que una gran parte de mis recuerdos favoritos incluyen reírme contigo.
+
+Te quiero mucho.
+Y espero que estés sonriendo aunque sea un poquito.
+
+Keidy 💜`
+},
+
+7:{
+titulo:"🎂 Ábreme en tu cumpleaños",
+texto:`Feliz cumpleaños, Lora. 🎉
+
+Si abriste esta carta, significa que hoy es tu día.
+
+Y aunque probablemente no pueda darte un abrazo en persona, quería estar presente de alguna forma.
+
+Primero quiero agradecerle a Dios por tu vida.
+
+Porque tuve la suerte de conocerte.
+
+Porque entre tantas personas, nuestras vidas coincidieron en el momento correcto.
+
+Y porque desde entonces me has regalado una amistad que valoro muchísimo.
+
+Hoy no quiero que te enfoques en las cosas que todavía no has logrado.
+
+Quiero que mires todo lo que ya has conseguido.
+
+Mira cuánto has crecido.
+
+Mira todo lo que has aprendido.
+
+Mira lo lejos que has llegado.
+
+A veces somos tan exigentes con nosotras mismas que olvidamos celebrar nuestros propios avances.
+
+Y tú tienes muchísimo que celebrar.
+
+Mi deseo para ti es simple:
+
+Que seas feliz.
+
+Que sigas tus sueños.
+
+Que encuentres personas que cuiden tu corazón.
+
+Que nunca pierdas tu esencia.
+
+Que siempre tengas la libertad de ser quien eres.
+
+Y que la paz sea una de las cosas más abundantes en tu vida.
+
+Cuando pienso en ti dentro de cinco años, no te imagino siendo perfecta.
+
+Te imagino siendo feliz.
+
+Haciendo lo que amas.
+
+Viviendo experiencias nuevas.
+
+Rodeada de personas que te quieren.
+
+Y, sobre todo, siendo una persona libre y serena que no permite que nadie le robe su paz.
+
+Así que hoy celebra.
+
+Ríe.
+
+Come algo rico.
+
+Tómate muchas fotos.
+
+Y recuerda que, aunque haya kilómetros entre nosotras, hoy también estoy celebrando que existes.
+
+Feliz cumpleaños.
+
+Te quiero muchísimo.
+
+Keidy 💜`
+},
+
+8:{
+titulo:"💜 Ábreme cuando me extrañes",
+texto:`Hola, Lora.
+
+Si estás leyendo esto, sospecho que me estás extrañando un poquito.
+
+Y la verdad…
+
+Yo también te extraño.
+
+Hay algo curioso sobre nuestra amistad.
+
+Nunca ha necesitado estar perfecta para seguir existiendo.
+
+Porque incluso cuando nos alejábamos por un tiempo, cuando hablábamos menos o cuando cada una estaba ocupada con su propia vida, siempre ocurría lo mismo.
+
+Volvíamos.
+
+Y el cariño seguía ahí.
+
+Como si el tiempo no hubiera pasado.
+
+Como si la amistad hubiera estado esperándonos pacientemente.
+
+Eso me hizo entender algo muy importante:
+
+Las amistades verdaderas no desaparecen por la distancia.
+
+Ni por el tiempo.
+
+Ni por los kilómetros.
+
+Y si alguna vez llegas a sentir que estás demasiado lejos, quiero que recuerdes esto:
+
+No importa dónde estés.
+
+No importa cuánto tiempo pase.
+
+Siempre tendrás un lugar en mi vida.
+
+Siempre serás una de las personas que más cariño ocupa en mi corazón.
+
+Extrañar a alguien es una prueba de que compartieron algo valioso.
+
+Y tú eres una de esas personas que hicieron mi vida más bonita simplemente por estar en ella.
+
+Gracias por los consejos.
+
+Gracias por la paciencia.
+
+Gracias por escucharme.
+
+Gracias por quedarte.
+
+Y gracias por ser tú.
+
+No sé cuándo volveremos a sentarnos juntas a hablar de todo y de nada.
+
+No sé cuándo volveremos a reírnos hasta que nos duela el estómago.
+
+Pero sí sé que ese día llegará.
+
+Y cuando llegue, tendremos muchas historias nuevas para contarnos.
+
+Hasta entonces, guarda este libro.
+
+Y cuando me extrañes, vuelve a leerlo.
+
+Porque cada página tiene un pedacito de mí.
+
+Te quiero muchísimo.
+
+Y recuerda:
+
+Nos vemos en el próximo atardecer. 🌅💜
+
+Keidy`
+}
+
+};
+
+function abrirCarta(numero){
+
+document.getElementById("tituloCarta").innerHTML =
+cartas[numero].titulo;
+
+document.getElementById("textoCarta").innerHTML =
+cartas[numero].texto.replace(/\n/g,"<br><br>");
+
+document.getElementById("modalCarta")
+.classList.remove("oculto");
+
+}
+
+function cerrarCarta(){
+
+document.getElementById("modalCarta")
+.classList.add("oculto");
+
+}
+
+function abrirFoto(imagen,nota){
+
+document.getElementById("imagenGrande").src =
+imagen;
+
+document.getElementById("notaFoto").innerHTML =
+nota;
+
+document.getElementById("modalFoto")
+.classList.remove("oculto");
+
+}
+
+function cerrarFoto(){
+
+document.getElementById("modalFoto")
+.classList.add("oculto");
+
+}
+
+setInterval(()=>{
+
+const petalo=document.createElement("div");
+
+petalo.className="petalo";
+
+const flores=["🌸","🌷","🌺"];
+
+petalo.innerHTML=
+flores[Math.floor(Math.random()*flores.length)];
+
+petalo.style.left=
+Math.random()*100+"vw";
+
+petalo.style.animationDuration=
+(8+Math.random()*6)+"s";
+
+document.body.appendChild(petalo);
+
+setTimeout(()=>{
+petalo.remove();
+},15000);
+
+},1800);
+
+function mostrarRecuerdo(texto){
+
+document.getElementById("textoRecuerdo")
+.innerHTML = texto;
+
+document.getElementById("modalRecuerdo")
+.classList.remove("oculto");
+
+}
+
+function cerrarRecuerdo(){
+
+document.getElementById("modalRecuerdo")
+.classList.add("oculto");
+
+}
+
+setInterval(()=>{
+
+const mariposa=document.createElement("div");
+
+mariposa.className="mariposa";
+
+const mariposas=["🦋","🪻🦋"];
+
+mariposa.innerHTML=
+mariposas[Math.floor(Math.random()*mariposas.length)];
+
+mariposa.style.left="-100px";
+
+mariposa.style.top=
+Math.random()*70+"vh";
+
+document.body.appendChild(mariposa);
+
+mariposa.animate(
+[
+{transform:"translateX(0px) translateY(0px)"},
+{transform:"translateX(40vw) translateY(-30px)"},
+{transform:"translateX(80vw) translateY(20px)"},
+{transform:"translateX(120vw) translateY(-10px)"}
+],
+{
+duration:18000,
+iterations:1
+}
+);
+
+setTimeout(()=>{
+mariposa.remove();
+},18000);
+
+},12000);
+
+</script>
+<div id="modalCarta" class="modal oculto">
+
+    <div class="contenido-carta">
+
+        <button class="cerrar" onclick="cerrarCarta()">
+            ✕
+        </button>
+
+        <h2 id="tituloCarta"></h2>
+
+        <div id="textoCarta"></div>
+
+    </div>
+
+</div>
+
+<div id="modalFoto" class="modal-foto oculto">
+
+    <div class="foto-grande">
+
+        <button class="cerrar" onclick="cerrarFoto()">
+            ✕
+        </button>
+
+        <img id="imagenGrande">
+
+        <p id="notaFoto"></p>
+
+    </div>
+
+</div>
+<div id="modalRecuerdo" class="modal oculto">
+
+    <div class="contenido-carta">
+
+        <button class="cerrar"
+        onclick="cerrarRecuerdo()">
+        ✕
+        </button>
+
+        <h2>🌷 Recuerdo</h2>
+
+        <p id="textoRecuerdo"></p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
